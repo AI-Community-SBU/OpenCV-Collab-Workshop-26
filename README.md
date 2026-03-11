@@ -191,7 +191,96 @@ Hints are included at the bottom of the worksheet file.
 
 ```
 OpenCV-Collab-Workshop-26/
-├── color_detector.py   ← main app
-├── worksheet.py        ← student exercises
-└── README.md           ← this file
+├── color_detector.py       ← main app
+├── worksheet.py            ← student exercises
+├── README.md               ← this file
+└── HandTracking/
+    ├── 01_hand_tracking.ipynb        ← Google Colab version
+    ├── 01_hand_tracking_local.ipynb  ← local webcam version
+    └── requirements.txt              ← dependencies
 ```
+
+---
+
+## Hand Tracking with MediaPipe
+
+The `HandTracking/` folder contains Jupyter notebooks for real-time hand detection, finger counting, and gesture recognition using **MediaPipe** and **OpenCV**.
+
+### What you'll learn
+
+- Detect hands and draw **21 landmarks** per hand
+- Count raised fingers in real-time
+- Recognize gestures: Thumbs Up, Peace, Rock On, Open Palm, Fist
+
+### Files
+
+| File | Purpose |
+|---|---|
+| `01_hand_tracking.ipynb` | Google Colab version (uses image-based detection) |
+| `01_hand_tracking_local.ipynb` | Local version with continuous webcam video |
+| `requirements.txt` | Python dependencies |
+
+### Requirements
+
+- Python 3.8+
+- OpenCV, MediaPipe, NumPy
+- Webcam with camera permissions granted (System Settings > Privacy & Security > Camera)
+
+Install dependencies:
+
+```bash
+cd HandTracking
+pip install -r requirements.txt
+```
+
+Or manually:
+
+```bash
+pip install opencv-python mediapipe numpy
+```
+
+### Running locally
+
+1. Open `01_hand_tracking_local.ipynb` in Jupyter or VS Code
+2. Run the cells in order — the first cell downloads the hand landmarker model
+3. Press **Q** to quit the webcam window
+
+### Running on Google Colab
+
+1. Upload `01_hand_tracking.ipynb` to Google Colab
+2. Run the cells in order
+3. Grant camera access when prompted
+
+### Key Concepts
+
+**Hand landmarks**: MediaPipe detects 21 points on each hand:
+
+```
+WRIST = 0
+
+THUMB:  CMC=1, MCP=2, IP=3, TIP=4
+INDEX:  MCP=5, PIP=6, DIP=7, TIP=8
+MIDDLE: MCP=9, PIP=10, DIP=11, TIP=12
+RING:   MCP=13, PIP=14, DIP=15, TIP=16
+PINKY:  MCP=17, PIP=18, DIP=19, TIP=20
+```
+
+**Finger counting logic**: A finger is "up" when its TIP is above (lower y-value) its PIP joint. The thumb uses x-position comparison instead.
+
+### Supported Gestures
+
+| Gesture | Fingers |
+|---|---|
+| Thumbs Up | Only thumb raised |
+| Peace | Index + middle |
+| Rock On | Index + pinky |
+| Pointing | Only index |
+| Open Palm | All 5 fingers |
+| Fist | No fingers |
+
+### Challenge
+
+The notebooks include a challenge section where you can add your own gestures! Try implementing:
+- **Call Me**: Thumb + pinky
+- **Finger Gun**: Thumb + index
+- **Four**: All fingers except thumb
